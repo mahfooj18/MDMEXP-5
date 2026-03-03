@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login Form</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+$(document).ready(function(){
+
+    $("#loginForm").submit(function(event){
+        event.preventDefault();
+
+        var username = $("#username").val();
+        var password = $("#password").val();
+
+        $.ajax({
+            url: "users.json",
+            method: "GET",
+            success: function(data){
+
+                var loginSuccess = false;
+
+                $.each(data.users, function(index, user){
+                    if(user.username == username && user.password == password){
+                        loginSuccess = true;
+                    }
+                });
+
+                if(loginSuccess){
+                    $("#message").html("Login Successful").css("color","green");
+                } else {
+                    $("#message").html("Invalid Username or Password").css("color","red");
+                }
+            },
+            error: function(){
+                $("#message").html("Error loading JSON file").css("color","red");
+            }
+        });
+
+    });
+
+});
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Login Form</h2>
+
+    <form id="loginForm">
+        <input type="text" id="username" placeholder="Enter Username"><br>
+        <input type="password" id="password" placeholder="Enter Password"><br>
+        <input type="submit" value="Login">
+    </form>
+
+    <p id="message"></p>
+</div>
+
+</body>
+</html>
